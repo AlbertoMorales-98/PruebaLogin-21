@@ -1,21 +1,27 @@
 spring:
   datasource:
-    #url: jdbc:postgresql://localhost:5432/consolaPruebas
+    url: jdbc:postgresql://localhost:5432/Login
     #url: jdbc:postgresql://host.docker.internal:5432/consolaPruebas
-    url: jdbc:postgresql://host.docker.internal:5432/baseReal
-    username: Leo
-    password: DPR345
+    #url: jdbc:postgresql://host.docker.internal:5432/baseReal
+    username: postgres
+    password: root
   jpa:
     hibernate:
-      ddl-auto: validate
+      ddl-auto: create
     show-sql: true
+    defer-datasource-initialization: true
     properties:
       hibernate:
         format_sql: true
+  sql:
+    init:
+      mode: always
   security:
     user:
       name: disabled
       password: disabled
-
 server:
   port: 8080
+jwt:
+  secret: mi_clave_super_secreta_de_256_bits
+  expiration: 3600000

@@ -9,6 +9,7 @@ import com.login21.exception.UserNotFoundException;
 import com.login21.repository.AccessCredentialRepository;
 import com.login21.repository.StatusRepository;
 import com.login21.repository.UserRepository;
+import com.login21.security.jwt.JwtService;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -21,20 +22,24 @@ public class AuthService {
     private final UserRepository userRepository;
     private final StatusRepository statusRepository;
     private final PasswordEncoder passwordEncoder;
+    private final JwtService jwtService;
 
     public AuthService(
             AccessCredentialRepository repository,
             UserRepository userRepository,
             StatusRepository statusRepository,
-            PasswordEncoder passwordEncoder
+            PasswordEncoder passwordEncoder,
+            JwtService jwtService
+
     ) {
         this.repository = repository;
         this.userRepository = userRepository;
         this.statusRepository = statusRepository;
         this.passwordEncoder = passwordEncoder;
+        this.jwtService = jwtService;
     }
 
-    public AccessCredential login(String user, String password) {
+    public String login(String user, String password) {
 
         AccessCredential cred = repository.findByUser(user)
                 .orElseThrow(UserNotFoundException::new);
@@ -73,6 +78,7 @@ public class AuthService {
         cred.setFailedAttempts(0);
         repository.save(cred);
 
-        return cred;
+
+        return jwtService.generateToken(appUser);
     }
 }

@@ -12,7 +12,7 @@ public class AccessCredential {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
-    @Column(name = "\"idUser\"", nullable = false, unique = true, length = 8)
+    @Column(name = "\"idUser\"", nullable = false, unique = true, length = 15)
     private String idUser;
 
     @Column(name = "\"user\"", nullable = false, unique = true)
@@ -88,4 +88,9 @@ public class AccessCredential {
     public void setUserEntity(User userEntity) {
         this.userEntity = userEntity;
     }
+
+    public String getUsername() {
+        return user;
+    }
+
 }
